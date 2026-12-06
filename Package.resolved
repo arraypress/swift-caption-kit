@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/arraypress/swift-legibility.git",
       "state" : {
-        "revision" : "107864d20e2525a8729d32f26d72065fd99c9385",
-        "version" : "0.3.1"
+        "revision" : "9e9b598cdb4f0d40c256f63cc7bb5eededf24249",
+        "version" : "0.3.4"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/arraypress/swift-recipe-kit.git",
       "state" : {
-        "revision" : "7690924d87f5e3e838428467a43fb7b2d8b63e0c",
-        "version" : "0.2.0"
+        "revision" : "602320faf22a10f49d72a91c7f515df9fd854298",
+        "version" : "0.3.1"
       }
     },
     {
