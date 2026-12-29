@@ -29,8 +29,8 @@ public enum StyleError: Error, Sendable, Equatable, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .unknownStyle(let name, let suggestions):
-            suggestions.isEmpty ? "no caption style is called \(name); see `caption styles`"
-                : "no caption style is called \(name) — did you mean \(suggestions.joined(separator: ", "))? See `caption styles`"
+            suggestions.isEmpty ? "no caption style is called \(name); see `video caption styles`"
+                : "no caption style is called \(name) — did you mean \(suggestions.joined(separator: ", "))? See `video caption styles`"
         case .slot(let error): error.errorDescription
         case .badColor(let slot, let value):
             "\(slot) is a colour — a name (\(ColorShorthand.names.map(\.name).joined(separator: ", "))), "

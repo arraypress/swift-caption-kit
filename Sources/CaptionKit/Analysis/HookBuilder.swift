@@ -23,7 +23,7 @@ import Legibility
 ///   the sampled frames). Below WCAG's 3:1 for large text, a plate goes behind
 ///   the type, just dark (or light) enough to reach 4.5:1.
 ///
-/// Everything it decided is in the ``HookReport``, which `caption check`
+/// Everything it decided is in the ``HookReport``, which `video caption check`
 /// prints and tests assert against.
 public enum HookBuilder {
 

@@ -216,7 +216,7 @@ document.cuts = result.cuts
 ## The automatic passes — no eye needed
 
 Each of these decides by rule, gives the same answer every run, and reports
-what it decided as data a test or `caption check` can hold it to.
+what it decided as data a test or `video caption check` can hold it to.
 
 The fixture for the numbers below: two generated portraits (9:16, a dark
 studio wall and a white overcast sky) with a slow zoom, under 12 seconds of a
@@ -340,9 +340,9 @@ TranslationRetimer.retimed(card: card, translatedText: "Así que esto es gratis"
 An entry of one word is returned exactly as it was, so a per-word transcript
 passes through untouched; scripts written without spaces (Chinese, Japanese,
 Thai, Lao, Khmer, Myanmar, Tibetan) go through on-device word segmentation.
-The translating itself is the fleet's `translate` tool — see the `caption` CLI.
-Measured through the real pipeline (`caption transcribe --lines`, `translate`
-to Spanish, `caption render --words`): 31 English words in 5 captions became
+The translating itself is the fleet's `translate` tool — see the `video` CLI.
+Measured through the real pipeline (`video caption transcribe --lines`, `translate`
+to Spanish, `video caption render --words`): 31 English words in 5 captions became
 33 Spanish words; all 5 captions kept their exact start and end, text and
 order, and the words ran back to back.
 
@@ -435,7 +435,7 @@ let reports = await StickerCheck.measure(document, platform: .tiktok)  // ok, ov
 Two public-domain recordings: five minutes of a 1985 oral history (Hanford
 Mills Museum, archive.org, Public Domain Mark) and four minutes of a NASA crew
 interview (STS-133, archive.org, US government work). `FillerCutter` with
-fillers on and pauses over 1 s, then `Splicer`, via `caption cut --verify`:
+fillers on and pauses over 1 s, then `Splicer`, via `video cut --verify`:
 
 | Measure | oral history (5:00) | interview (4:00) |
 |---|---|---|
@@ -468,7 +468,7 @@ This is the caption engine, not an editor. There are no hand-placed stickers,
 picture-in-picture B-roll, appended clips, music beds, sound effects, colour
 grading, face retouching or generative AI passes — those stayed with the
 retired editor engine, because each one is judged by looking, or is not a
-caption. (Music ducking and picture-in-picture belong to `vid`.)
+caption. (Music ducking and picture-in-picture belong to `video`.)
 
 Two consequences worth knowing:
 

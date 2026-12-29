@@ -451,7 +451,7 @@ public enum CaptionRenderer {
     /// A hook title's settled bounds — its text block plus any plate's
     /// padding and outline — normalized `0…1` with a **top-left** origin.
     /// What placement keeps clear of the face and the captions, and what
-    /// `caption check` measures contrast and legibility inside. `nil` when
+    /// `video caption check` measures contrast and legibility inside. `nil` when
     /// the title lays out to nothing.
     public static func hookRect(_ hook: HookTitle, config: RenderConfig) -> CGRect? {
         let card = HookCard.card(for: hook)
