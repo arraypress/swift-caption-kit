@@ -25,6 +25,9 @@ public protocol CaptionTimeline: Sendable {
     /// The source → output time map built from the document's cuts.
     var timeMap: TimeMap { get }
 
+    /// The source video, when there is one: an export never replaces it.
+    var videoURL: URL? { get }
+
     /// The source video's duration, when known.
     var videoDuration: TimeInterval? { get }
 
@@ -34,4 +37,10 @@ public protocol CaptionTimeline: Sendable {
     ///   - context: A canvas-sized context, already cleared.
     ///   - sourceTime: The moment on the source timeline.
     func drawCaptions(in context: CGContext, at sourceTime: TimeInterval)
+}
+
+extension CaptionTimeline {
+
+    /// None, for a timeline that is not made from a file.
+    public var videoURL: URL? { nil }
 }

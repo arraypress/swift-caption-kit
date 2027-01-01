@@ -146,6 +146,9 @@ public enum ExportError: Error, LocalizedError, Sendable {
     case cannotCreateBuffer
     case readerFailed(String)
     case writerFailed(String)
+    /// The output is the recording being read. Exports replace their output,
+    /// and this one would be deleted before it was read.
+    case outputIsSource(URL)
 
     public var errorDescription: String? {
         switch self {
@@ -154,6 +157,7 @@ public enum ExportError: Error, LocalizedError, Sendable {
         case .cannotCreateBuffer: return "Could not allocate a pixel buffer."
         case .readerFailed(let reason): return "Reading the source failed: \(reason)"
         case .writerFailed(let reason): return "Writing the export failed: \(reason)"
+        case .outputIsSource(let url): return "\(url.lastPathComponent) is the recording being read. Write to another name."
         }
     }
 }

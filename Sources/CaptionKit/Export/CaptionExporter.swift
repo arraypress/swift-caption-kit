@@ -42,7 +42,8 @@ public enum CaptionExporter {
     /// - Parameters:
     ///   - document: The caption document; ``CaptionDocument/videoURL`` must
     ///     be set. Output geometry comes from its ``RenderConfig``.
-    ///   - outputURL: Destination (overwritten if present).
+    ///   - outputURL: Destination (overwritten if present). Never the video itself:
+    ///     that throws ``ExportError/outputIsSource(_:)``.
     ///   - settings: Codec settings. Default HEVC 12 Mb/s MP4.
     ///   - progress: Optional callback with `0…1` progress.
     public static func export(
@@ -53,7 +54,7 @@ public enum CaptionExporter {
         progress: (@Sendable (Double) -> Void)? = nil
     ) async throws {
         guard let videoURL = document.videoURL else { throw ExportError.missingVideoURL }
-        try? FileManager.default.removeItem(at: outputURL)
+        try OutputFile.makeRoom(at: outputURL, reading: videoURL)
 
         // Scale the whole render config for higher-res (e.g. 4K) export —
         // the renderer, reframe, and canvas all read renderConfig, so

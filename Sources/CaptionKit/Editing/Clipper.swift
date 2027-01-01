@@ -167,7 +167,8 @@ public enum Clipper {
     ///
     /// Passthrough where the source allows it: re-encoding a clip costs time
     /// and a generation of quality for no benefit when the bytes can simply be
-    /// copied.
+    /// copied. What is at `output` is replaced, unless it is the recording:
+    /// that throws ``ExportError/outputIsSource(_:)``.
     public static func cut(
         _ segment: Segment,
         from videoURL: URL,
@@ -192,7 +193,7 @@ public enum Clipper {
             throw ClipError.exportFailed("no export session for \(videoURL.lastPathComponent)")
         }
 
-        try? FileManager.default.removeItem(at: output)
+        try OutputFile.makeRoom(at: output, reading: videoURL)
         let scale = CMTimeScale(600)
         export.timeRange = CMTimeRange(
             start: CMTime(seconds: start, preferredTimescale: scale),

@@ -107,7 +107,8 @@ public enum Splicer {
     ///   - output: Where to write it; its extension should come from
     ///     ``outputExtension(for:hasVideo:)``.
     /// - Returns: What was written, including its measured length.
-    /// - Throws: ``SpliceError``.
+    /// - Throws: ``SpliceError``, or ``ExportError/outputIsSource(_:)`` when
+    ///   the output is the recording.
     public static func keep(_ ranges: [Cut], of source: URL, to output: URL) async throws -> Result {
         let asset = AVURLAsset(url: source)
         let tracks = try await asset.load(.tracks).filter { $0.mediaType == .video || $0.mediaType == .audio }
@@ -144,7 +145,7 @@ public enum Splicer {
         guard let session = AVAssetExportSession(asset: composition, presetName: plan.preset) else {
             throw SpliceError.exportFailed("no export session for \(output.lastPathComponent)")
         }
-        try? FileManager.default.removeItem(at: output)
+        try OutputFile.makeRoom(at: output, reading: source)
         do {
             try await session.export(to: output, as: plan.fileType)
         } catch {

@@ -50,7 +50,7 @@ public final class OverlayExporter: @unchecked Sendable {
             throw ExportError.writerFailed("nothing to export — no captions or duration")
         }
 
-        try? FileManager.default.removeItem(at: outputURL)
+        try OutputFile.makeRoom(at: outputURL, reading: document.videoURL)
         let writer = try AVAssetWriter(outputURL: outputURL, fileType: .mov)
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.proRes4444,
